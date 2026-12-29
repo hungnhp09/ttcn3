@@ -966,6 +966,225 @@
       box-shadow: 0 12px 26px rgba(139, 92, 246, 0.55);
     }
 
+    /* ===== Cloudflare Websites & Domains Showcase (Active vs Unused) ===== */
+    .domains-showcase {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      background: rgba(8, 10, 20, 0.3);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 20px;
+      padding: 14px 15px;
+      text-align: left;
+      contain: layout style;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 8px 24px rgba(0, 0, 0, 0.28);
+    }
+
+    .domain-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .domain-group + .domain-group {
+      padding-top: 11px;
+      border-top: 1px dashed rgba(255, 255, 255, 0.12);
+    }
+
+    .domain-group-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 10.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .domain-group-title {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .domain-group-title.active-title {
+      color: #6ee7b7;
+    }
+
+    .domain-group-title.unused-title {
+      color: rgba(226, 232, 240, 0.72);
+    }
+
+    .domain-status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .domain-status-dot.online {
+      background: #10b981;
+      box-shadow: 0 0 8px #10b981;
+    }
+
+    .domain-status-dot.standby {
+      background: transparent;
+      border: 1.5px solid #94a3b8;
+    }
+
+    .domain-count-chip {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9.8px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: var(--text-dim);
+    }
+
+    .domain-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .domain-card {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      padding: 10px 12px;
+      border-radius: 14px;
+      text-decoration: none;
+      color: #f8fafc;
+      background: rgba(255, 255, 255, 0.045);
+      border: 1px solid rgba(255, 255, 255, 0.13);
+      transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .domain-card.is-active {
+      border-color: rgba(16, 185, 129, 0.34);
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.11), rgba(8, 10, 20, 0.32));
+      cursor: pointer;
+    }
+
+    .domain-card.is-active:hover {
+      transform: translateY(-2px);
+      border-color: rgba(52, 211, 153, 0.72);
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.2), rgba(var(--primary-rgb), 0.1));
+    }
+
+    .domain-card.is-unused {
+      opacity: 0.82;
+      border-style: dashed;
+      border-color: rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.025);
+      cursor: pointer;
+    }
+
+    .domain-card.is-unused:hover {
+      opacity: 1;
+      border-color: rgba(255, 255, 255, 0.32);
+      background: rgba(255, 255, 255, 0.055);
+    }
+
+    .domain-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 11px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 15px;
+      flex-shrink: 0;
+    }
+
+    .domain-card.is-active .domain-icon {
+      background: rgba(16, 185, 129, 0.18);
+      border: 1px solid rgba(16, 185, 129, 0.45);
+      color: #6ee7b7;
+    }
+
+    .domain-card.is-unused .domain-icon {
+      background: rgba(148, 163, 184, 0.12);
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      color: #cbd5e1;
+    }
+
+    .domain-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .domain-host {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12.8px;
+      font-weight: 800;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .domain-card.is-active .domain-host {
+      color: #ecfdf5;
+    }
+
+    .domain-card.is-unused .domain-host {
+      color: #cbd5e1;
+    }
+
+    .domain-desc {
+      font-size: 10.8px;
+      font-weight: 500;
+      color: var(--text-dim);
+      margin-top: 2px;
+      display: block;
+    }
+
+    .domain-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3.5px 9px;
+      border-radius: 999px;
+      font-size: 9.6px;
+      font-weight: 800;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .domain-badge.badge-live {
+      background: rgba(16, 185, 129, 0.2);
+      border: 1px solid rgba(16, 185, 129, 0.5);
+      color: #6ee7b7;
+    }
+
+    .domain-badge.badge-idle {
+      background: rgba(148, 163, 184, 0.14);
+      border: 1px solid rgba(148, 163, 184, 0.32);
+      color: #cbd5e1;
+    }
+
+    @media (max-width: 560px) {
+      .domains-showcase {
+        padding: 12px 11px;
+      }
+      .domain-card {
+        padding: 9px 10px;
+        gap: 9px;
+      }
+      .domain-host {
+        font-size: 11.8px;
+      }
+      .domain-badge {
+        font-size: 9px;
+        padding: 3px 7.5px;
+      }
+    }
+
     /* ===== Precision Live Uptime Chronograph ===== */
     .uptime-box {
       background: rgba(8, 10, 20, 0.3);
@@ -2707,6 +2926,80 @@
           </div>
         </div>
 
+        <!-- Section Divider: Cloudflare Websites & Domains -->
+        <div class="section-divider reveal-item reveal-d5">
+          <span class="section-divider-label"><i class="fa-solid fa-globe"></i> Hệ Thống Website Cloudflare</span>
+        </div>
+
+        <!-- User's Cloudflare Domains Split into Active vs Unused -->
+        <div class="domains-showcase reveal-item reveal-d5">
+          <!-- Group 1: Active / In-Use Websites -->
+          <div class="domain-group">
+            <div class="domain-group-header">
+              <span class="domain-group-title active-title">
+                <span class="domain-status-dot online"></span>
+                <span>Web Đang Sử Dụng</span>
+              </span>
+              <span class="domain-count-chip">2 Đang hoạt động</span>
+            </div>
+
+            <div class="domain-list">
+              <a href="https://nhphuhung.my.id" target="_blank" rel="noopener" class="domain-card is-active">
+                <div class="domain-icon"><i class="fa-solid fa-id-badge"></i></div>
+                <div class="domain-info">
+                  <div class="domain-host">nhphuhung.my.id</div>
+                  <span class="domain-desc">Trang Cá Nhân VIP • Dịch Vụ MXH & Phòng Nhạc</span>
+                </div>
+                <span class="domain-badge badge-live">
+                  Đang dùng <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                </span>
+              </a>
+
+              <a href="https://nhphuhung.ggff.net" target="_blank" rel="noopener" class="domain-card is-active">
+                <div class="domain-icon"><i class="fa-solid fa-cube"></i></div>
+                <div class="domain-info">
+                  <div class="domain-host">nhphuhung.ggff.net</div>
+                  <span class="domain-desc">The Cube 3D • Web Game Giải Khối Rubik & BXH</span>
+                </div>
+                <span class="domain-badge badge-live">
+                  Đang dùng <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                </span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Group 2: Unused / Standby Cloudflare Domains -->
+          <div class="domain-group">
+            <div class="domain-group-header">
+              <span class="domain-group-title unused-title">
+                <span class="domain-status-dot standby"></span>
+                <span>Web / Domain Chưa Sử Dụng</span>
+              </span>
+              <span class="domain-count-chip">2 Dự phòng</span>
+            </div>
+
+            <div class="domain-list">
+              <div class="domain-card is-unused" data-unused-domain="nhphuhung.cv" role="button" tabindex="0">
+                <div class="domain-icon"><i class="fa-solid fa-globe"></i></div>
+                <div class="domain-info">
+                  <div class="domain-host">nhphuhung.cv</div>
+                  <span class="domain-desc">Tên miền Cloudflare chính chủ • Chưa trỏ dự án web</span>
+                </div>
+                <span class="domain-badge badge-idle">Chưa sử dụng</span>
+              </div>
+
+              <div class="domain-card is-unused" data-unused-domain="phuhung.ggff.net" role="button" tabindex="0">
+                <div class="domain-icon"><i class="fa-solid fa-server"></i></div>
+                <div class="domain-info">
+                  <div class="domain-host">phuhung.ggff.net</div>
+                  <span class="domain-desc">Tên miền Cloudflare dự phòng • Đang chờ triển khai</span>
+                </div>
+                <span class="domain-badge badge-idle">Chưa sử dụng</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
         <!-- Date Created / Live Chronograph Counter -->
         <div class="uptime-box reveal-item reveal-d6">
           <div class="uptime-label">
@@ -3722,6 +4015,14 @@
         serviceModal.classList.remove("open");
         if (qrZoomModal) qrZoomModal.classList.remove("open");
       }
+    });
+
+    // Unused Cloudflare Domain Click Toast
+    document.querySelectorAll("[data-unused-domain]").forEach((card) => {
+      card.addEventListener("click", () => {
+        const dm = card.getAttribute("data-unused-domain");
+        showToast(`⏳ Tên miền ${dm} thuộc Cloudflare của Hưng (hiện chưa gắn dự án web)`);
+      });
     });
 
     // 12. Copy Bio Link & Copy STK Buttons + Toast
